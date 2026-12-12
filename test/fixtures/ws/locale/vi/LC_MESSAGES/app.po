@@ -1,0 +1,13 @@
+msgid ""
+msgstr ""
+"Language: vi\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/app.js:10
+msgid "Delete %s files"
+msgstr "Xoá các tệp"
+
+#: src/app.js:12
+msgid "Settings"
+msgstr "Cài đặt"

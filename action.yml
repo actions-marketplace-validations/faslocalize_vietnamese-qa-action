@@ -1,0 +1,86 @@
+name: FAS Vietnamese Translation QA
+description: Audit Vietnamese locale files (JSON, PO, XLIFF, ARB, Android, iOS) with the FAS Vietnamese API and annotate PRs.
+author: FAS Localize
+
+branding:
+  icon: check-circle
+  color: blue
+
+inputs:
+  api-key:
+    description: >-
+      FAS API key (vl_live_... or vl_test_...), from a repository secret such as FAS_API_KEY. When it is empty (pull requests
+      from forks, Dependabot runs) the step fails, unless require-api-key is false.
+    required: false
+    default: ''
+  require-api-key:
+    description: >-
+      Fail the step when api-key is empty (the default). Set it to false to skip the audit with a notice and exit 0
+      instead, e.g. on pull requests from forks; a skipped run then passes, so gate on the verdict output if needed.
+    required: false
+    default: 'true'
+  files:
+    description: >-
+      Vietnamese locale files to audit, relative to the repository root: paths or patterns (*, ?, ** and {a,b}),
+      separated by newlines or commas. Prefix a pattern with ! to exclude files. Dot directories and node_modules are
+      never searched. Example: locales/vi/**/*.json
+    required: true
+  source-locale:
+    description: Language of the source files the Vietnamese files were translated from.
+    required: false
+    default: en
+  source:
+    description: >-
+      How to find the source file of a monolingual file (JSON, ARB, Android, .strings): auto guesses it from the path
+      (locales/vi/x.json -> locales/en/x.json); or give a path template with {dir}, {file}, {name}, {ext} and
+      {source-locale}, e.g. i18n/{source-locale}/{file}. PO, XLIFF, .xcstrings and CSV files need no source file.
+    required: false
+    default: auto
+  fail-on:
+    description: Fail the step when a finding is at or above this level: error, warning or none.
+    required: false
+    default: error
+  max-annotations:
+    description: Most annotations per level (error, warning, notice). GitHub shows at most 10 per level per step.
+    required: false
+    default: '10'
+  max-chars:
+    description: >-
+      Quota guard: refuse to send more than this many characters (source + target) in one run. Nothing is sent when
+      the files hold more.
+    required: false
+    default: '200000'
+  report-path:
+    description: >-
+      Optional path of a JSON report with every finding, relative to the repository root or inside RUNNER_TEMP. Must
+      end in .json.
+    required: false
+    default: ''
+  api-url:
+    description: FAS API base URL. Must be https://*.faslocalize.com unless allow-custom-api-url is true.
+    required: false
+    default: https://api.faslocalize.com
+  allow-custom-api-url:
+    description: Allow an api-url outside faslocalize.com (testing only). Your API key is sent to that address.
+    required: false
+    default: 'false'
+
+outputs:
+  verdict:
+    description: pass, warn (warnings only), fail (errors), skipped (no API key) or error (the action could not run).
+  errors:
+    description: Number of error findings.
+  warnings:
+    description: Number of warning findings.
+  files:
+    description: Number of Vietnamese files audited.
+  segments:
+    description: Number of translated strings sent for audit.
+  report-path:
+    description: Absolute path of the JSON report, when report-path was set.
+  request-id:
+    description: Request id of the first API request (quote it when you contact support).
+
+runs:
+  using: node24
+  main: dist/index.js

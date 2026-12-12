@@ -1,0 +1,38 @@
+{
+  "name": "vietnamese-qa-action",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GitHub Action: audit Vietnamese locale files with the FAS Vietnamese API and annotate pull requests.",
+  "homepage": "https://faslocalize.com/developers",
+  "bugs": {
+    "url": "https://github.com/faslocalize/vietnamese-qa-action/issues",
+    "email": "business@faslocalize.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/faslocalize/vietnamese-qa-action.git"
+  },
+  "license": "MIT",
+  "author": "FAS Localize <business@faslocalize.com> (https://faslocalize.com)",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:e2e": "node scripts/e2e.mjs"
+  },
+  "dependencies": {
+    "@actions/core": "3.0.1"
+  },
+  "devDependencies": {
+    "@faslocalize/client": "0.2.0",
+    "@faslocalize/locale-files": "0.1.0",
+    "@types/node": "26.6.11",
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

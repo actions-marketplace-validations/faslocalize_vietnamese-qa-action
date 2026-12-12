@@ -1,0 +1,63 @@
+# Proposed CI for github.com/faslocalize/vietnamese-qa-action, to be saved as .github/workflows/ci.yml once the
+# publishing account has the `workflow` scope. It is kept here as an example because this folder is mirrored into
+# that repository and the account cannot push workflow files yet.
+#
+# Before enabling it, the mirror must be self-contained: copy packages/client and packages/locale-files next to
+# src/ (or vendor them) and add typescript, vitest and esbuild as devDependencies, so `npm ci` installs everything.
+#
+# Third-party actions are pinned to full commit SHAs (checked 2026-12-06). Default permissions are none.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      # check-dist: the committed bundle must be what the sources build.
+      - name: Check dist/ is up to date
+        run: git diff --exit-code -- dist/
+
+  self-test:
+    # Runs the action from this checkout without a key and require-api-key: false: it must skip with a notice and exit
+    # 0, as on fork PRs of a repository that opts in to skipping.
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: fas
+        uses: ./
+        with:
+          api-key: ''
+          require-api-key: false
+          files: test/fixtures/ws/locales/vi/*.json
+      - name: Expect a skip
+        env:
+          VERDICT: ${{ steps.fas.outputs.verdict }}
+        run: test "$VERDICT" = skipped
