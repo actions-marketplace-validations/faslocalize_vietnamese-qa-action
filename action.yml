@@ -37,7 +37,8 @@ inputs:
     required: false
     default: auto
   fail-on:
-    description: Fail the step when a finding is at or above this level: error, warning or none.
+    description: >-
+      Fail the step when a finding is at or above this level: error, warning or none.
     required: false
     default: error
   max-annotations:
