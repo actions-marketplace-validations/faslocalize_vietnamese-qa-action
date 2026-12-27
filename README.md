@@ -1,7 +1,7 @@
 # FAS Vietnamese Translation QA
 
 A GitHub Action that audits the Vietnamese translations in your repository with the
-[FAS Vietnamese API](https://faslocalize.com/developers) and reports what it finds on the pull request:
+[FAS Vietnamese API](https://faslocalize.com/vietnamese-translation-api) and reports what it finds on the pull request:
 
 - **Annotations** on the lines of your locale files (broken placeholders, wrong terminology, punctuation and spacing
   rules for Vietnamese, untranslated or missing strings, and more).
@@ -18,7 +18,7 @@ translations or generated text. It works on every plan, including Free.
 
 ## Usage
 
-1. Get an API key at https://faslocalize.com/developers/signup.
+1. Get an API key at https://faslocalize.com/signup.
 2. Store it as a repository (or organization) secret named `FAS_API_KEY`.
 3. Add a workflow such as `.github/workflows/vietnamese-qa.yml`:
 
@@ -180,7 +180,7 @@ characters a word).
 | Top-up | $60 | 100,000 words |
 | Enterprise | Priced per customer | |
 
-Current plans and details: https://faslocalize.com/developers. Use `max-chars`, `paths:` filters and `concurrency`
+Current plans and details: https://faslocalize.com/pricing. Use `max-chars`, `paths:` filters and `concurrency`
 (as in the example) to keep usage predictable.
 
 ## Support and feedback
@@ -188,7 +188,7 @@ Current plans and details: https://faslocalize.com/developers. Use `max-chars`, 
 - Questions, wrong findings and feature requests: open an issue in this repository or write to
   business@faslocalize.com. Quote the `request-id` output.
 - Security problems: see [SECURITY.md](SECURITY.md).
-- API documentation: https://faslocalize.com/developers.
+- API documentation: https://faslocalize.com/docs. This action: https://faslocalize.com/docs/ci.
 
 ## Development
 

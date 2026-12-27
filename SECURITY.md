@@ -23,7 +23,7 @@ The FAS Vietnamese API itself is covered by the same address: business@faslocali
 
 ## If your API key leaked
 
-Revoke it at https://faslocalize.com/developers, create a new one, and update the `FAS_API_KEY` secret. Keys are
+Revoke it at https://faslocalize.com/console/keys, create a new one, and update the `FAS_API_KEY` secret. Keys are
 masked in workflow logs by the action, but rotate a key after any suspected exposure.
 
 ## How the action protects you
