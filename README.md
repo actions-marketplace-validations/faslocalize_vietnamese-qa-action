@@ -174,7 +174,8 @@ characters a word).
 | Plan | Price | Allowance |
 |---|---|---|
 | Free | $0 | 5,000 words a month, audit only |
-| Starter | $49 a month | 50,000 words |
+| Pay as you go | $10, no monthly plan | 10,000 words, valid 12 months |
+| Starter | $49 a month | 75,000 words |
 | Growth | $99 a month | 250,000 words |
 | Scale | $349 a month | 1,000,000 words |
 | Top-up | $60 | 100,000 words |
